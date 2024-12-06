@@ -1,32 +1,67 @@
-There are two main files that handle the definition of the function class
 
-They are function.rs and function_map.rs
+# Function Handling in Jist
 
-function.rs contains the code for the actual function structure as shown:
+There are two main files responsible for the definition and management of functions in Jist: **function.rs** and **function_map.rs**.
 
+---
+
+## **function.rs**  
+
+The `function.rs` file contains the actual structure and functionality for defining functions in Jist.  
+
+### **Function Structure**
+
+The `Function` structure is used to define custom user functions in Jist. It is represented as:
+
+```rust
 #[derive(Clone, Debug)]
-```
 pub struct Function {
     pub name: String,
     pub return_type: BaseTypes,
     pub arguments: Vec<Variable>,
     pub body: Vec<ASTNode>,
-}```
+}
 
-This function is used when a user defines there own custom functions
+---
 
-There is also an enumeration defined in the function.rs file called FunctionTypes
+### **FunctionTypes Enumeration**
 
-This is an enumeration I would like to restructure but currently it defines all the different types of functions that are allowed. They include Array and Dictionary specific functions like add, remove, pop and push. Also functions with different parameter types and return types. This will be restructed in the future to use generics but currently it contains types like: DoubleFloatArrayFn which is for a function which takes in 2 floats and returns an array.
+In `function.rs`, there is an enumeration called `FunctionTypes`. This enum defines all the different types of functions allowed in Jist. The current implementation defines various function types for arrays, dictionaries, and other expressions, such as:
+- **Array-specific functions** like `push`, `pop`, `add`, `remove`.
+- **Dictionary-specific functions** such as `set`, `get`, `keys`, `values`.
+- Functions with different parameter types and return types, for example, `DoubleFloatArrayFn`, which is for functions that take two floats and return an array.
 
-Now to move to function_map.rs
+Currently, `FunctionTypes` uses hardcoded types for different function signatures, but it is planned to be restructured in the future to support **generics**. This would allow functions to be more flexible and reusable across different data types and parameter structures.
 
-This file is incharge of the stacks which contain callable functions. This includes the standard functions, user functions and type specific functions. The main functions are:
+---
 
-max, min, add, sub, mult, divide, floor, ceil, round, rand, print, printlen, abs, pow, sqrt, log, sin, cos, tan, concat, to_uppercase, to_lowercase, trim, input, read, write, range
+## **function_map.rs**
 
-These are what each of the functions do:
+The `function_map.rs` file is responsible for managing the stacks of callable functions. This includes:
+- **Standard Library functions** (like `max`, `min`, `add`, `sub`, etc.)
+- **User-defined functions** (functions that users define in their code)
+- **Type-specific functions** (such as those for arrays and dictionaries)
 
-...
+### **Standard Functions**
 
-The functions are actually defined in rust instead of Jist which was done for the sake of time and complexity.
+The following is a list of the standard functions available in Jist. These functions are pre-defined and are written in Rust for the sake of time and complexity:
+
+- **max**, **min**: Find the maximum or minimum of two values.
+- **add**, **sub**, **mult**, **divide**: Perform arithmetic operations.
+- **floor**, **ceil**, **round**: Round a float to the nearest integer, floor it, or round up.
+- **rand**: Generate a random number.
+- **print**, **printlen**: Print data or print the length of a string.
+- **abs**: Get the absolute value of a number.
+- **pow**, **sqrt**, **log**: Mathematical functions for power, square root, and logarithms.
+- **sin**, **cos**, **tan**: Trigonometric functions.
+- **concat**: Concatenate two strings.
+- **to_uppercase**, **to_lowercase**, **trim**: String manipulation functions.
+- **input**, **read**, **write**: File and input/output operations.
+- **range**: Generate a range of numbers.
+
+These functions are implemented in Rust and mapped to Jist through the `function_map.rs` file, which links the function names to their corresponding implementations in Rust.
+
+--- 
+
+The **function_map.rs** file helps bridge the gap between the Jist language and the underlying Rust functions. The functions are callable using their names within Jist code and are executed when invoked. This separation of function handling allows for a more structured and modular approach to managing functions within Jist.
+

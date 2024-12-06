@@ -1,15 +1,41 @@
-As the entry point of the project this is where I will start explaining the code I will then try to maintain this type of order to hopefully reduce confusion.
 
-The main job of this file is the parse the file input code.
+---
 
-The parse_file function does this:
+## **main.rs**
 
-it works by walking through the source code line by line using the parse_lines helper function to make sure single and multiline comments are grouped on the same line as well as grouping lines together that are grouped by brackets and braces to simplify things later. A simple line ends with semi colon while a line containing brackets or braces will make sure all of the corresponding groupings are closed or it will throw and error.
+As the entry point of the project, this is where I will start explaining the code. I will try to maintain this type of order to reduce confusion for future explanations.
 
-Next in the parse files function the source code is tokenized then turned into the corresponding ast nodes before the ast tree is built depending on the type and routed to the compiler. After compilation errors that occur during compilation are handled within the parse file and main function. This happens until all lines are completed.
+The main job of this file is to **parse the file input code**.
 
-Extra Functions:
+### **parse_file Function**
 
-There is a rudimentary REPL defined for this project. It has a simple history system which makes it very buggy and hard to use. It may be disabled in newer builds but the functions are still there including the parse_token function which should not be confused with parse_file or parse_line as it is only used by the REPL.
+The `parse_file` function is responsible for parsing the source code file. It works by walking through the code **line by line**, using the `parse_lines` helper function to ensure that:
+- Single-line and multi-line comments are grouped properly.
+- Lines that are grouped together by brackets and braces are handled appropriately.
 
-Before tokenizing happens there are some simple checks to make sure the file exists and it is a .jist file and at the bottom of the file there are tests to ensure functionality.
+A **simple line** ends with a semicolon (`;`), while a **line containing brackets or braces** ensures that all corresponding groupings are closed. If any of these groupings are mismatched, the function will throw an error.
+
+Once the lines are parsed, the source code is **tokenized** and then turned into the corresponding **AST nodes**. Afterward, an AST tree is built, which is then routed to the compiler based on the type of code being processed.
+
+### **Error Handling**
+
+Compilation errors that occur during the parsing process are handled within both the `parse_file` and `main` functions. These errors will be caught and appropriately displayed until all lines are processed.
+
+---
+
+### **Extra Functions**
+
+The `main.rs` file also defines a **rudimentary REPL** (Read-Eval-Print Loop) for interactive use. This REPL has a **simple history system**, though it is very buggy and difficult to use. It may be disabled in newer builds, but the functions are still present. These include the `parse_token` function, which should not be confused with `parse_file` or `parse_line`. The `parse_token` function is specifically used by the REPL for tokenizing user input.
+
+---
+
+### **File Checks and Tests**
+
+Before tokenization happens, there are a few checks:
+1. The function ensures that the file exists.
+2. It confirms that the file has a `.jist` extension, validating the file type before further processing.
+
+At the bottom of the `main.rs` file, there are **tests** to ensure that all functionality works as expected. These tests verify that the parsing, tokenizing, and compilation processes behave correctly under various conditions.
+
+---
+

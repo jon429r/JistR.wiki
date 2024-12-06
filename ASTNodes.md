@@ -1,13 +1,40 @@
-Ast nodes are a fundimental part of any programming language. They are the translation of source code into a way that the computer can understand
 
-My implementation of these happens in node.rs
+# AST Nodes
 
-note: if you see ast.rs this is not a used module it contains some old code for crafting a ast tree that was scrapted in later versions
+Abstract Syntax Tree (AST) nodes are a fundamental part of any programming language. They represent the translation of source code into a structure that the computer can process and understand.
 
-This file contains an enumeration called ASTnode which contains all of the possible ast nodes. I plan to trim this down by removing things like Right and left curly brace and bracket as i refine my parsing techniques.
+---
 
-Bellow this are all the implementations for the different nodes. Followed by the match_token_to_node function which takes in a token and returns the corrent ast node in order to translate tokens into usable sequences.
+## Implementation
 
-At the top of the file there is also a two helper functions to translate to and from my custom base type implementation which will be discussed later
+The implementation of AST nodes in JistR resides in the `node.rs` file.  
 
+> **Note:** If you come across `ast.rs`, this is a deprecated module. It contains an older implementation for crafting an AST tree, which was eventually scrapped in later versions.
+
+---
+
+### **ASTnode Enumeration**  
+
+The `ASTnode` enum in `node.rs` defines all possible AST node types. This structure currently includes tokens like **Right and Left Curly Brace** or **Bracket**, but these will be removed in future iterations as parsing techniques are refined.  
+
+---
+
+### **Functionality**  
+
+Below the enumeration, you will find:  
+
+1. **Node Implementations**  
+   Each node type has an implementation to handle its specific functionality.  
+
+2. **`match_token_to_node` Function**  
+   This function takes in a token and maps it to the appropriate AST node, enabling the translation of tokens into usable sequences for further processing.
+
+3. **Helper Functions**  
+   At the top of `node.rs`, there are two helper functions:  
+   - **To** and **From** Conversion Functions  
+     These functions convert data to and from a custom base type implementation, which will be discussed in more detail later in the wiki.
+
+---
+
+This modular structure allows for scalability and refinement as the language evolves. Future updates will streamline the AST to make parsing more efficient.
 

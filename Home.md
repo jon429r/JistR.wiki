@@ -1,20 +1,44 @@
-Welcome to the JistR wiki!
+# Welcome to the JistR Wiki!
 
-This wiki will give you a detailed understanding of the project and project setup for educational and contribution uses
+This wiki provides a comprehensive guide to the JistR programming language project. Whether you're here to learn about the project for educational purposes or want to contribute, you'll find detailed explanations of the files, directories, features, and future plans.
 
-I'll start off by explaining what is going on in the different files and directories of the project and dive deeper into some of the features. I will also add what I hope to improve in each portion of code.
+---
 
-Project Background: This project was very ambitious in scope. It was the first interpreter I have attempted to make and that will be evident in the change in style as you move throughout the project's history. I started this project the second week of this fall semester and stayed determined throughout the entirety of the semester. I wanted to craft a general purpose language that I could use for simple scripts. I never intended it to be the fastest but I wanted something for the simple fact that I made it.
+## Project Background
 
-Project Scope: Craft a simple programming language and implement the basic features I expect in a programming language. Those features are:
-- Functions
--- Custom
--- Standard Library
-- Variables
-- Comments
-- Simple Data Structure
-- Loops
-- Flow Control
-- Error Handling
+JistR is my first attempt at building an interpreter. This ambitious project began during the second week of this fall semester and has been a labor of passion and persistence. The goal was to create a general-purpose scripting language, not necessarily the fastest but one that I could proudly call my own.
 
-I have been able to complete most of these tasks with different levels of success
+As you explore the project, you'll notice the evolution of my programming style, reflecting my learning journey throughout the semester.
+
+---
+
+## Project Scope
+
+JistR aims to be a simple yet functional programming language with the following core features:
+
+- **Functions**
+  - Custom user-defined functions
+  - Built-in functions in the standard library
+
+- **Variables**  
+  Support for defining and manipulating variables with minimal type conflicts.
+
+- **Comments**  
+  Single-line and multi-line comments for better code documentation.
+
+- **Simple Data Structures**  
+  Arrays and dictionaries with built-in utility functions.
+
+- **Loops**  
+  Support for `for` and `while` loops to manage repetitive tasks.
+
+- **Flow Control**  
+  If-else statements and conditional logic for decision-making.
+
+- **Error Handling**  
+  Try-catch blocks to manage and recover from errors.
+
+---
+
+As of now, most of these features are implemented with varying levels of success. Dive into the specific sections of this wiki to learn more!
+
